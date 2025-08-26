@@ -12,6 +12,7 @@ from .file_utils import calculate_file_hash, get_file_info
 from .ocr_service import OCRService
 from .ai_service import AIService
 from .vector_db_service import VectorDBService
+from .sharepoint.sync_manager import SyncManager
 from ..config import get_settings
 
 class DocumentProcessor:
@@ -205,6 +206,10 @@ class DocumentProcessor:
             # Calculate total processing time
             processing_time = (datetime.now() - start_time).total_seconds()
             logger.info(f"Successfully processed {file_path.name} in {processing_time:.2f} seconds")
+            
+            # Queue for SharePoint sync
+            sync_manager = SyncManager(db)
+            sync_manager.queue_document_for_sync(document)
             
             return document
             

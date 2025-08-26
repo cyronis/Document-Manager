@@ -70,9 +70,13 @@ COPY --chown=appuser:appuser docker-entrypoint.sh ./
 COPY --chown=appuser:appuser docker-entrypoint-aio.sh ./
 COPY --chown=appuser:appuser supervisord.conf /etc/supervisor/conf.d/
 
+# Fix line endings and set permissions for entrypoint scripts
+RUN sed -i 's/\r$//' docker-entrypoint.sh && \
+    sed -i 's/\r$//' docker-entrypoint-aio.sh && \
+    chmod +x docker-entrypoint.sh docker-entrypoint-aio.sh
+
 # Create necessary directories with correct permissions
 RUN mkdir -p data data/logs data/staging data/storage data/uploads backups chroma && \
-    chmod +x docker-entrypoint.sh docker-entrypoint-aio.sh && \
     chown -R appuser:appuser /app && \
     mkdir -p /var/log/supervisor && \
     chown -R appuser:appuser /var/log/supervisor

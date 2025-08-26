@@ -9,7 +9,7 @@ import uvicorn
 from pathlib import Path
 
 from .database import get_db
-from .routers import search, settings, doctypes, tags, health, auth, backup, documents, correspondents, security, admin_fix
+from .routers import search, settings, doctypes, tags, health, auth, backup, documents, correspondents, security, admin_fix, sharepoint
 from .services.backup_scheduler import backup_scheduler
 # from .middleware.auth_middleware import AuthMiddleware  # Disabled for now
 from .middleware.error_handler import ErrorHandler
@@ -90,6 +90,7 @@ app.include_router(documents.router, prefix="/api/documents", tags=["documents"]
 app.include_router(correspondents.router, prefix="/api/correspondents", tags=["correspondents"])
 app.include_router(security.router, prefix="/api/security", tags=["security"])
 app.include_router(admin_fix.router, prefix="/api/admin", tags=["admin"])
+app.include_router(sharepoint.router, prefix="/api/sharepoint", tags=["sharepoint"])
 
 # Serve static files
 frontend_path = Path(__file__).parent.parent / "frontend"
